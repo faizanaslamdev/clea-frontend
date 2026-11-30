@@ -73,14 +73,13 @@ describe('resolveMerchantImageUrl', () => {
     expect(resolveMerchantImageUrl(shopify, 'gallery')).toContain('width=1200');
   });
 
-  it('Scene7: preserves preset and sets wid except gallery', () => {
+  it('Scene7 (Ralph Lauren): own 4:5 photo, no grey padding', () => {
     const card = resolveMerchantImageUrl(scene7, 'card');
-    expect(card).toContain('$social_tc_1x1$');
-    expect(card).toContain('wid=600');
-    expect(card.match(/wid=/gi)).toHaveLength(1);
-    const gallery = resolveMerchantImageUrl(scene7, 'gallery');
-    expect(gallery).toContain('$social_tc_1x1$');
-    expect(gallery).not.toMatch(/wid=/i);
+    expect(card).toBe('https://ralphlauren.scene7.com/is/image/PoloGSI/s7-AI312?$rl_4x5_pdp$');
+    expect(card).not.toMatch(/wid=|social_tc/i);
+    expect(resolveMerchantImageUrl(scene7, 'gallery')).toBe(
+      'https://ralphlauren.scene7.com/is/image/PoloGSI/s7-AI312?$rl_4x5_zoom$',
+    );
   });
 
   it('Adidas: rewrites w_,h_ segment only', () => {

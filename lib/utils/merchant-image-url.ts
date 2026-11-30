@@ -35,10 +35,17 @@ const SHOPIFY_WIDTH: Record<ProductImageRole, number> = {
   gallery: 1200,
 };
 
-const SCENE7_WID: Record<Exclude<ProductImageRole, 'gallery'>, number> = {
-  thumb: 400,
-  card: 600,
-  feature: 800,
+/**
+ * Ralph Lauren's own 4:5 product photos. The feed links square `social`
+ * crops; adding `wid` to those made Scene7 return a tall image padded with
+ * grey above and below, which showed as a grey box behind the photo
+ * (client, 1 Dec). The 4:5 presets fill the frame.
+ */
+const SCENE7_PRESET: Record<ProductImageRole, string> = {
+  thumb: '$rl_4x5_pdp$',
+  card: '$rl_4x5_pdp$',
+  feature: '$rl_4x5_pdp$',
+  gallery: '$rl_4x5_zoom$',
 };
 
 const ASOS_WID: Record<ProductImageRole, number> = {
@@ -162,7 +169,7 @@ export function getMerchantImageBaseUrl(url: string): string {
     }
 
     if (host === SCENE7_HOST) {
-      return rewriteRawQueryParam(cleaned, 'wid', null);
+      return `${parsed.origin}${parsed.pathname}`;
     }
 
     if (FJELLSPORT_HOSTS.has(host) && parsed.pathname.includes('/assets/blobs/')) {
@@ -211,11 +218,8 @@ function applyShopify(base: string, role: ProductImageRole): string {
 }
 
 function applyScene7(base: string, role: ProductImageRole): string {
-  // Gallery: keep feed presets; do not invent wid upscales on social crops.
-  if (role === 'gallery') {
-    return rewriteRawQueryParam(base, 'wid', null);
-  }
-  return rewriteRawQueryParam(base, 'wid', String(SCENE7_WID[role]));
+  const parsed = new URL(base);
+  return `${parsed.origin}${parsed.pathname}?${SCENE7_PRESET[role]}`;
 }
 
 function applyAsos(base: string, role: ProductImageRole): string {
