@@ -5,6 +5,8 @@ export type ProductImageRole = 'thumb' | 'card' | 'feature' | 'gallery';
 const OCCTOO_HOST = 'cdn.occtoo-media.com';
 const SHOPIFY_HOST = 'cdn.shopify.com';
 const SCENE7_HOST = 'ralphlauren.scene7.com';
+/** ASOS (Scene7): without `wid` it serves a 313x400 image, blurry on the big gallery. */
+const ASOS_HOST = 'images.asos-media.com';
 const ADIDAS_HOST = 'assets.adidas.com';
 const FJELLSPORT_HOSTS = new Set(['www.fjellsport.no', 'prod.fjellsport.no']);
 /** H&M group CDN (Akamai `imwidth`, any width). Originals are often ~1 MB. */
@@ -37,6 +39,13 @@ const SCENE7_WID: Record<Exclude<ProductImageRole, 'gallery'>, number> = {
   thumb: 400,
   card: 600,
   feature: 800,
+};
+
+const ASOS_WID: Record<ProductImageRole, number> = {
+  thumb: 400,
+  card: 600,
+  feature: 800,
+  gallery: 1200,
 };
 
 const ADIDAS_SIZE: Record<ProductImageRole, number> = {
@@ -209,6 +218,13 @@ function applyScene7(base: string, role: ProductImageRole): string {
   return rewriteRawQueryParam(base, 'wid', String(SCENE7_WID[role]));
 }
 
+function applyAsos(base: string, role: ProductImageRole): string {
+  const parsed = new URL(base);
+  deleteParamsCaseInsensitive(parsed, ['wid', 'hei', 'fit']);
+  setParam(parsed, 'wid', String(ASOS_WID[role]));
+  return serializeUrl(parsed);
+}
+
 function applyAdidas(base: string, role: ProductImageRole): string {
   const size = ADIDAS_SIZE[role];
   const rewritten = base.replace(
@@ -269,6 +285,9 @@ export function resolveMerchantImageUrl(
     }
     if (host === SCENE7_HOST) {
       return applyScene7(base, role);
+    }
+    if (host === ASOS_HOST) {
+      return applyAsos(base, role);
     }
     if (host === ADIDAS_HOST) {
       return applyAdidas(base, role);

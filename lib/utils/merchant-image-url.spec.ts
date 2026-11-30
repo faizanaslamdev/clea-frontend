@@ -160,3 +160,11 @@ describe('resolveMerchantImageUrl', () => {
     expect(getMerchantImageBaseUrl(shopify)).toContain('v=1784403250');
   });
 });
+
+describe('ASOS image sizes', () => {
+  const url = 'https://images.asos-media.com/products/jack-jones-teddy-half-zip-fleece-in-navy-pattern/211017796-1-skycaptain';
+  it('asks ASOS for a sharp image per role (it serves 313x400 without wid)', () => {
+    expect(resolveMerchantImageUrl(url, 'gallery')).toBe(`${url}?wid=1200`);
+    expect(resolveMerchantImageUrl(url, 'card')).toBe(`${url}?wid=600`);
+  });
+});
