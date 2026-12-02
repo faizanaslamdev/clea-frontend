@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   PROMO_TESTIMONIAL_ROTATE_MS,
@@ -10,16 +9,6 @@ import {
 } from '@/lib/constants/testimonials';
 
 const SOFT_EASE = [0.22, 1, 0.36, 1] as const;
-
-function TestimonialStars() {
-  return (
-    <div className="mt-0.5 flex gap-0.5" aria-hidden>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="promo-panel__testimonial-star size-3.5" />
-      ))}
-    </div>
-  );
-}
 
 /**
  * Single-slide rotator. Quote animates; author + dots share one footer row
@@ -151,7 +140,6 @@ export function PromoTestimonialRotator() {
       <div className="promo-panel__testimonial-footer">
         <div className="promo-panel__testimonial-byline min-w-0">
           <p className="promo-panel__testimonial-author">{active.author}</p>
-          <TestimonialStars />
         </div>
 
         <div className="promo-panel__testimonial-dots" role="group" aria-label="Anmeldelser">

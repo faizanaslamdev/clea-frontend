@@ -816,12 +816,6 @@
     @apply m-0 text-sm font-semibold text-foreground;
   }
 
-  .promo-panel__testimonial-star {
-    fill: var(--foreground);
-    color: var(--foreground);
-    opacity: 0.85;
-  }
-
   .promo-panel__testimonial-dots {
     @apply mt-0 flex shrink-0 items-center gap-1.5 pb-0.5;
   }
