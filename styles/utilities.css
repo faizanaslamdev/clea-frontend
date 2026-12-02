@@ -2506,7 +2506,7 @@
       top: 26px;
     }
 
-    /* Height comes from --site-header-logo-height (2.75rem on this breakpoint). */
+    /* Height comes from --site-header-logo-height (1.4rem on this breakpoint). */
 
     /* Top half of the bar, so it lines up with the wordmark row rather than
        the nav row underneath it. */
@@ -2519,7 +2519,7 @@
   }
 
   .site-footer-logo__image {
-    @apply h-10 w-auto sm:h-11 md:h-12;
+    @apply h-8 w-auto sm:h-9 md:h-10;
   }
 
   .site-footer {

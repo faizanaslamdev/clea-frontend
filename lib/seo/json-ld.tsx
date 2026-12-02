@@ -154,7 +154,7 @@ export function articleJsonLd(input: {
     datePublished: input.published,
     dateModified: input.updated,
     inLanguage: 'nb-NO',
-    image: `${BRAND.siteUrl}/og-image-v2.png`,
+    image: `${BRAND.siteUrl}/og-image-v3.png`,
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
   };

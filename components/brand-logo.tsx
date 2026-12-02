@@ -27,12 +27,12 @@ const ASSET_DIMENSIONS: Record<
   BrandLogoVariant,
   { width: number; height: number }
 > = {
-  wordmark: { width: 352, height: 104 },
+  wordmark: { width: 1520, height: 640 },
   mark: { width: 52, height: 52 },
 };
 
 /** On-screen layout box for the header wordmark (~4.5rem tall). */
-const HEADER_WORDMARK_LAYOUT = { width: 152, height: 72 } as const;
+const HEADER_WORDMARK_LAYOUT = { width: 76, height: 32 } as const;
 
 export function BrandLogo({
   variant = 'wordmark',
@@ -63,7 +63,7 @@ export function BrandLogo({
       style={
         headerSized
           ? {
-              height: 'var(--site-header-logo-height, 4.5rem)',
+              height: 'var(--site-header-logo-height, 1.6rem)',
               width: 'auto',
               maxWidth: '100%',
             }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { BRAND } from '@/lib/constants/brand';
 
 export const DEFAULT_SOCIAL_IMAGE = {
-  url: '/og-image-v2.png',
+  url: '/og-image-v3.png',
   width: 1200,
   height: 630,
   alt: BRAND.title,

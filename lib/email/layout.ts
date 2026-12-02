@@ -69,7 +69,7 @@ export function renderTransactionalEmail(options: LayoutOptions): EmailParts {
   const preheader = sanitizeSubject(options.preheader);
   const siteUrl = BRAND.siteUrl;
   // Keep PNG for transactional email compatibility with legacy Outlook clients.
-  const logoUrl = `${siteUrl}/logos/clea-wordmark-black.png`;
+  const logoUrl = `${siteUrl}/logos/clea-wordmark-black-v4.png`;
   const safeSite = escapeHtml(siteUrl);
   const safeDomain = escapeHtml(BRAND.domain);
   const safeBrand = escapeHtml(BRAND.name);

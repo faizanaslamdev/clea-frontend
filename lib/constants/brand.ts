@@ -2,8 +2,8 @@
 /** Transparent WebP assets in /public/logos — used for header and footer. */
 export const BRAND_LOGOS = {
   wordmark: {
-    dark: '/logos/clea-wordmark-black-v3.webp',
-    light: '/logos/clea-wordmark-white-v3.webp',
+    dark: '/logos/clea-wordmark-black-v4.webp',
+    light: '/logos/clea-wordmark-white-v4.webp',
   },
   mark: {
     dark: '/logos/clea-mark-black-v2.webp',
@@ -11,12 +11,12 @@ export const BRAND_LOGOS = {
   },
 } as const;
 
-/** Browser tab, home-screen and bookmark icons (✦ sparkle on black). */
+/** Browser tab, home-screen and bookmark icons (the app icon: Clea on black). */
 export const BRAND_ICONS = {
-  ico: '/logos/favicon.ico',
-  svg: '/logos/favicon.svg',
-  png512: '/logos/icon-512.png',
-  apple: '/logos/apple-touch-icon-180.png',
+  ico: '/logos/favicon-v3.ico',
+  svg: '/logos/favicon-v3.svg',
+  png512: '/logos/icon-512-v3.png',
+  apple: '/logos/apple-touch-icon-180-v3.png',
 } as const;
 
 /** Official social profiles (footer). */

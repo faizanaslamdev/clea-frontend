@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     locale: 'nb_NO',
     title: BRAND.title,
     description: BRAND.description,
-    images: [{ url: '/og-image-v2.png', width: 1200, height: 630, alt: BRAND.title }],
+    images: [{ url: '/og-image-v3.png', width: 1200, height: 630, alt: BRAND.title }],
   },
   twitter: {
     card: 'summary_large_image',
     title: BRAND.title,
     description: BRAND.description,
-    images: ['/og-image-v2.png'],
+    images: ['/og-image-v3.png'],
   },
   // Search-engine ownership checks. Google uses the file in /public; the
   // Google tag can also be set in Vercel. Bing Webmaster Tools: msvalidate.01.
