@@ -110,7 +110,7 @@ describe('Homepage vs Shop hub category cards', () => {
     ]);
   });
 
-  it('keeps Shop at 9 cards in the curated order (Dame = Herre)', () => {
+  it('keeps Shop at 8 cards in the curated order (Dame = Herre)', () => {
     expect(SHOP_CATEGORY_GRID).toHaveLength(SHOP_CATEGORY_CARD_COUNT);
     expect(SHOP_CATEGORY_GRID_FEMALE).toEqual(SHOP_CATEGORY_GRID_MALE);
     expect(categoryGridForShop('female')).toEqual(SHOP_CATEGORY_GRID);
@@ -124,7 +124,6 @@ describe('Homepage vs Shop hub category cards', () => {
       'Genser & strikk',
       'Beauty',
       'Vesker',
-      'Sport & trening',
     ]);
   });
 

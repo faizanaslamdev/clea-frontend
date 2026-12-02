@@ -253,11 +253,11 @@ export const SHOP_CATEGORY_GRID: readonly CategoryGridEntry[] = [
   CARDS.knitwearShop,
   CARDS.beauty,
   CARDS.bags,
-  // Training clothes live on /shop only; the homepage is fashion inspiration.
-  CARDS.sport,
+  // Eight cards: two full rows of four. Sport & trening has no card (client,
+  // 2 Dec); its shelf /shop/sport-trening still opens by link.
 ] as const;
 
-export const SHOP_CATEGORY_CARD_COUNT = 9;
+export const SHOP_CATEGORY_CARD_COUNT = 8;
 
 /**
  * @deprecated Prefer {@link SHOP_CATEGORY_CARD_COUNT} or
