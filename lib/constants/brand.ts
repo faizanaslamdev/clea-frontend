@@ -2,8 +2,8 @@
 /** Transparent WebP assets in /public/logos — used for header and footer. */
 export const BRAND_LOGOS = {
   wordmark: {
-    dark: '/logos/clea-wordmark-black-v2.webp',
-    light: '/logos/clea-wordmark-white-v2.webp',
+    dark: '/logos/clea-wordmark-black-v3.webp',
+    light: '/logos/clea-wordmark-white-v3.webp',
   },
   mark: {
     dark: '/logos/clea-mark-black-v2.webp',
