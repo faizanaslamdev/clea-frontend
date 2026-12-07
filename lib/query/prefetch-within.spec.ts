@@ -50,6 +50,22 @@ describe('requirePrefetched', () => {
     vi.unstubAllEnvs();
   });
 
+  it('treats an empty list as missing so the previous page is kept', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const qc = new QueryClient();
+    await qc.prefetchQuery({ queryKey: ['empty'], queryFn: async () => [] });
+    expect(() => requirePrefetched(qc, 'home', [['empty']])).toThrow(/keeping the previous page/);
+    vi.unstubAllEnvs();
+  });
+
+  it('accepts a non-empty list', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const qc = new QueryClient();
+    await qc.prefetchQuery({ queryKey: ['list'], queryFn: async () => [1] });
+    expect(() => requirePrefetched(qc, 'home', [['list']])).not.toThrow();
+    vi.unstubAllEnvs();
+  });
+
   it('only warns in development', async () => {
     vi.stubEnv('NODE_ENV', 'development');
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});

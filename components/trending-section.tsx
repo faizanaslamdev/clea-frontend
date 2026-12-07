@@ -16,7 +16,10 @@ export function TrendingSection() {
   const carouselRef = useRef<ProductCarouselHandle>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
-  const { data: allProducts = [], isLoading } = useFeaturedProducts();
+  const { data: allProducts = [], isLoading: firstLoad, isFetching } = useFeaturedProducts();
+  // While an empty list is being asked for again, show the skeleton, not the
+  // "no products" text.
+  const isLoading = firstLoad || (allProducts.length === 0 && isFetching);
   // The remembered Dame/Herre: a man sees men's and unisex pieces here, the
   // way the app's Home feed does. The pool is fetched once for both.
   const audience = useAudience();

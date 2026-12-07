@@ -14,18 +14,22 @@ export function canKeepPreviousPage(): boolean {
 
 /**
  * Call after an ISR page's prefetches. If any essential query failed (API
- * error or timeout), throw during a background revalidation so Vercel keeps
- * serving the last good page instead of caching an empty one — and sending
- * every visitor's browser off to refetch it all.
+ * error or timeout) or came back as an empty list, throw during a background
+ * revalidation so Vercel keeps serving the last good page instead of caching
+ * an empty one. An empty list counts as missing because the API answers an
+ * overloaded rail with `items: []` and 200 — on 7 Dec 2026 that cached an
+ * empty "Populært nå" on the home page for every visitor.
  */
 export function requirePrefetched(
   queryClient: QueryClient,
   page: string,
   keys: readonly QueryKey[],
 ): void {
-  const missing = keys.filter(
-    (key) => queryClient.getQueryState(key)?.status !== 'success',
-  );
+  const missing = keys.filter((key) => {
+    const state = queryClient.getQueryState(key);
+    if (state?.status !== 'success') return true;
+    return Array.isArray(state.data) && state.data.length === 0;
+  });
   if (missing.length === 0) return;
 
   const message = `ISR ${page}: essential data missing (${missing

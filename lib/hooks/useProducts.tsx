@@ -21,7 +21,12 @@ export function useFeaturedProducts(limit = POPULAR_PRODUCTS_LIMIT) {
   return useQuery({
     queryKey: productKeys.featured(),
     queryFn: () => fetchFeaturedProducts(limit),
-    staleTime: STALE_TIME_STATIC_MS,
+    // An empty list is never kept: it only happens when the API was busy, so
+    // the browser asks again on mount instead of showing an empty rail.
+    staleTime: (query) =>
+      Array.isArray(query.state.data) && query.state.data.length > 0
+        ? STALE_TIME_STATIC_MS
+        : 0,
   });
 }
 
