@@ -59,6 +59,10 @@ export const metadata: Metadata = {
       : {}),
     other: { 'msvalidate.01': 'C3E07EE8094BC1229365C51C97DFA606' },
   },
+  // Safari on iPhone/iPad shows Apple's own "Open in app / Get" banner at the
+  // top (Smart App Banner). Safari never shows it on Mac, so laptops see
+  // nothing. App Store id of Clea (no.clea.app).
+  itunes: { appId: '6836979944' },
   icons: {
     icon: [
       { url: BRAND_ICONS.ico, sizes: '48x48' },
